@@ -132,3 +132,19 @@
     @apply font-sans;
     }
 }
+
+/* Critical patients: a red glow that pulses on and off, like an alarm light. */
+@keyframes alarm-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgb(239 68 68), 0 0 28px 8px rgb(239 68 68 / 0.7); }
+  50%      { box-shadow: 0 0 0 1px rgb(239 68 68 / 0.3), 0 0 0 0 rgb(239 68 68 / 0); }
+}
+.alarm-glow {
+  animation: alarm-glow 1.2s ease-in-out infinite;
+}
+/* Users who ask their system for less motion get a steady red outline instead. */
+@media (prefers-reduced-motion: reduce) {
+  .alarm-glow {
+    animation: none;
+    box-shadow: 0 0 0 2px rgb(239 68 68 / 0.9);
+  }
+}
